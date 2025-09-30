@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Expression Converter</title>
+  
+<link rel ="icon" href="DS & Algo.png" type="image/png">
+  <link rel="stylesheet" href="expression.css">
+</head>
+<body>
+  <h1>Expression Converter</h1>
+
+  <div class="controls">
+    <input type="text" id="exprInput" placeholder="Enter expression (e.g. A+B*C)">
+    <button onclick="convertInfixToPostfix()">Infix → Postfix</button>
+    <button onclick="convertInfixToPrefix()">Infix → Prefix</button>
+    <button onclick="convertPostfixToInfix()">Postfix → Infix</button>
+    <button onclick="convertPrefixToInfix()">Prefix → Infix</button>
+  </div>
+
+  <div id="resultBox" class="array-display"></div>
+
+<footer>
+   <a href="menuuuuuuuuu.html" class="back-btn">⬅ Back to Menu</a>
+
+  </footer>
+
+  <script src="expression.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Stack & Queue Visualizer</title>
+  
+<link rel ="icon" href="DS & Algo.png" type="image/png">
+  <link rel="stylesheet" href="stack_queue.css">
+</head>
+<body>
+  <header>
+    <h1>Stack & Queue Visualizer</h1>
+    <p>Learn Stack & Queue Operations with Real-Time Animation</p>
+  </header>
+
+  <!-- Stack Section -->
+  <section>
+    <h2>🗂️ Stack</h2>
+    <section class="controls">
+      <input type="number" id="sizeInput" min="1" max="50" placeholder="Set stack size (default 10)" style="margin-bottom:8px;">
+      <input type="text" id="valueInput" placeholder="Enter value to push">
+      <div class="button-container">
+        <button id="pushBtn">Push</button>
+        <button id="popBtn">Pop</button>
+        <button id="peekBtn">Peek</button>
+        <button id="clearBtn">Clear</button>
+      </div>
+    </section>
+    <section class="stack-container-wrapper">
+      <div class="stack-container" id="stackContainer">
+        <p class="placeholder">Stack is empty</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- Queue Section -->
+  <section>
+    <h2>📥 Queue</h2>
+    <section class="controls">
+      <input type="number" id="queueSizeInput" min="1" max="50" placeholder="Set queue size (default 10)" style="margin-bottom:8px;">
+      <input type="text" id="queueValueInput" placeholder="Enter value to enqueue">
+      <div class="button-container">
+        <button id="enqueueBtn">Enqueue</button>
+        <button id="dequeueBtn">Dequeue</button>
+        <button id="frontBtn">Front</button>
+        <button id="rearBtn">Rear</button>
+        <button id="clearQueueBtn">Clear</button>
+      </div>
+    </section>
+    <section class="queue-container-wrapper">
+      <div class="queue-container" id="queueContainer">
+        <p class="placeholder">Queue is empty</p>
+      </div>
+    </section>
+  </section>
+<footer>
+   <a href="menuuuuuuuuu.html" class="back-btn">⬅ Back to Menu</a>
+
+  </footer>
+  <script src="stack_queue.js"></script>
+</body>
+</html>

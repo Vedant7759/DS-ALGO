@@ -1,0 +1,164 @@
+/* ================= Global Reset ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= Body Styling (Deep Blue Gradient) ================= */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    #1a2a6c 0%,     /* indigo blue */
+    #1e3c72 35%,    /* navy */
+    #2a5298 70%,    /* rich blue */
+    #03045E 100%    /* deep blue */
+  );
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+header {
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin-bottom: 6px;
+  text-shadow: 0 3px 14px rgba(0,0,0,0.4);
+  letter-spacing: 0.6px;
+  color: #fff;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 18px 0;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  color: #e0e0e0;
+}
+
+p {
+  font-size: 1rem;
+  color: rgba(230,230,230,0.9);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 15px 0 20px 0;
+  padding: 20px 25px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.controls button,
+.controls input[type="text"] {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  background-color: rgba(255,255,255,0.8);
+  color: #222;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.controls button:hover,
+.controls button:focus {
+  background-color: #fff;
+  color: #111;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0,0,0,0.25);
+}
+
+.controls button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.controls input {
+  min-width: 250px;
+  border: 1px solid #ccc;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+}
+
+#resultBox {
+  background: rgba(255,255,255,0.15);
+  padding: 25px 30px;
+  border-radius: 12px;
+  margin-top: 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  backdrop-filter: blur(5px);
+  width: 90%;
+  max-width: 800px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  word-break: break-all;
+  color: #fff;
+}
+.back-btn {
+  display: inline-block;
+  padding: 10px 18px;
+  margin: 15px 0;
+  background: #03045E;           /* deep blue solid */
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: #023E8A;          /* lighter blue on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+
+.back-btn:active {
+  background: #03045E;
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.placeholder {
+  color: rgba(230,230,230,0.85);
+  font-size: 1.04rem;
+  text-align: center;
+  width: 100%;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(40px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes slideOut {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(40px) scale(0.98); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .stack-container { width: 220px; height: 320px; }
+  .stack-element { width: 140px; }
+  .queue-element { min-width: 90px; }
+  input { width: 210px; }
+}

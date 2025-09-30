@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Data-Structure & Algo Visualizer</title>
+
+<link rel ="icon" href="DS & Algo.png" type="image/png">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; background:#010F1A; color:#fff; overflow-x:hidden;}
+  body{display:flex; flex-direction:column; justify-content:space-between; align-items:center;}
+
+  /* Canvas background */
+  #bgCanvas { position: fixed; inset: 0; z-index: 0; }
+
+  /* Glass Morph Card */
+  .glass-card {
+    position: relative;
+    z-index: 2;
+    backdrop-filter: blur(12px) saturate(180%);
+    background-color: rgba(2,24,43,0.6);
+    border-radius: 20px;
+    padding: 48px 36px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:24px;
+    animation: fadeIn 1.2s ease forwards;
+    max-width: 800px;
+    margin-top: 60px;
+  }
+  @keyframes fadeIn {
+    0% {opacity:0; transform: translateY(20px);}
+    100% {opacity:1; transform: translateY(0);}
+  }
+
+  h1 {
+    font-size: clamp(32px,5vw,56px);
+    text-align:center;
+    color:#D7263D;
+    text-shadow:0 10px 40px rgba(215,38,61,0.3);
+  }
+
+  .buttons { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+
+  .btn {
+    position: relative;
+    overflow: hidden;
+    padding:12px 22px;
+    border-radius:40px;
+    font-weight:700;
+    cursor:pointer;
+    border:none;
+    outline:none;
+    background:rgba(215,38,61,0.1);
+    color:#fff;
+    backdrop-filter: blur(6px);
+    transition: transform .14s ease, box-shadow .14s ease, background .14s ease;
+  }
+  .btn::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background: linear-gradient(-45deg, rgba(255,255,255,0) 60%, rgba(255,255,255,0.5) 70%, rgba(255,255,255,0) 100%);
+    background-size: 250% 250%;
+    background-position: -100% -100%;
+    transition: background-position 0.65s ease;
+    pointer-events:none;
+  }
+  .btn:hover::before { background-position:100% 100%; }
+  .btn:hover { background:#D7263D; box-shadow:0 12px 40px rgba(215,38,61,0.5); transform:translateY(-4px); }
+
+  /* Footer */
+  footer {
+    width: 100%;
+    padding: 24px 12px;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    z-index:2;
+    position: relative;
+    backdrop-filter: blur(10px) saturate(180%);
+    background-color: rgba(2,24,43,0.5);
+  }
+  .credit {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    font-size:14px;
+  }
+  .credit a { color:#fff; text-decoration:none; font-weight:600; transition: color .2s; }
+  .credit a:hover { color:#D7263D; }
+  .socials { display:flex; gap:8px; }
+  .socials a { color:white; text-decoration:none; transition: transform .2s ease; }
+  .socials a:hover { transform: scale(1.2); }
+  .socials svg { width:20px; height:20px; fill:white; }
+    @media (max-width: 480px) {
+        .glass-card { padding: 36px 24px; }
+        h1 { font-size: 32px; }
+        .btn { padding:10px 18px; font-size:14px; }
+        footer { padding: 18px 8px; gap:20px; }
+        .credit { font-size:12px; }
+        .socials svg { width:16px; height:16px; }
+    }
+    /* Glare hover effect for buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, color 0.14s ease;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: -150%;
+  left: -150%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(45deg, rgba(255,255,255,0.25), rgba(255,255,255,0));
+  transform: rotate(45deg) translateX(-100%) translateY(-100%);
+  transition: transform 0.6s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.btn:hover::before {
+  transform: rotate(45deg) translateX(100%) translateY(100%);
+}
+
+.btn:hover {
+  color: #fff; /* ensures text stays visible */
+  box-shadow: 0 12px 40px rgba(215,38,61,0.5);
+  transform: translateY(-4px);
+}
+
+.btn .btn-text {
+  position: relative;
+  z-index: 2; /* text stays above glare */
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- Glass morph card -->
+<div class="glass-card">
+  <h1>Data-Structure & Algorithm Visualizer</h1>
+  <div class="buttons">
+ <a href="sorting.html" class="btn primary"><span class="btn-text">Sorting Algorithms</span></a>
+  <a href="stack_queue.html" class="btn secondary"><span class="btn-text">Stack & Queue</span></a>
+  <a href="expressions.html" class="btn secondary"><span class="btn-text">Expressions</span></a>
+  <a href="developers.html" class="btn secondary" target="_blank"><span class="btn-text">Meet Our Developers</span></a>
+  </div>
+</div>
+
+
+
+<!-- Pixel Blast background -->
+<script>
+const canvas = document.getElementById("bgCanvas");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createParticles() {
+  particles = [];
+  for (let i = 0; i < 150; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 3 + 1,
+      speedX: (Math.random() - 0.5) * 2,
+      speedY: (Math.random() - 0.5) * 2,
+      color: `hsl(${Math.random() * 360},70%,50%)`
+    });
+  }
+}
+createParticles();
+
+function animate() {
+  ctx.fillStyle = "rgba(0,0,0,0.2)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+    p.x += p.speedX;
+    p.y += p.speedY;
+
+    if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>

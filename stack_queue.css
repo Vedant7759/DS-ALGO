@@ -1,0 +1,278 @@
+/* ================= Global Reset ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= Body Styling (Lavender + Magic Combo) ================= */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px;
+  color: #2c2c2c;
+  text-align: center;
+  /* gradient background with lavender + magic */
+  background: linear-gradient(135deg, #f492f0 0%, #5E429C 100%);
+  background-attachment: fixed;
+  overflow-y: auto;
+}
+
+/* subtle glossy overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.00) 40%, rgba(0,0,0,0.1) 100%);
+  mix-blend-mode: overlay;
+}
+
+header {
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin-bottom: 6px;
+  text-shadow: 0 3px 14px rgba(94,66,156,0.4);
+  letter-spacing: 0.6px;
+  color: #fff;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 18px 0;
+  text-shadow: 0 2px 8px rgba(94,66,156,0.4);
+  color: #fdfdfd;
+}
+
+p {
+  font-size: 1rem;
+  color: rgba(245,245,245,0.9);
+}
+
+/* ================= Controls ================= */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+input {
+  padding: 12px 14px;
+  width: 260px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  outline: none;
+  font-size: 0.98rem;
+  background: rgba(255,255,255,0.7);
+  color: #2c2c2c;
+  box-shadow: 0 6px 16px rgba(94,66,156,0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s;
+}
+
+input::placeholder { color: rgba(94,66,156,0.6); }
+
+input:focus {
+  transform: translateY(-2px) scale(1.01);
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 10px 24px rgba(94,66,156,0.35);
+}
+
+/* ================= Buttons ================= */
+.button-container {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  padding: 11px 18px;
+  background: linear-gradient(90deg, #f492f0, #5E429C);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 6px 18px rgba(94,66,156,0.3);
+  color: #fff;
+  backdrop-filter: blur(6px) saturate(120%);
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(94,66,156,0.45);
+}
+
+button:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+/* accent variants */
+#pushBtn { background-image: linear-gradient(90deg, #f492f0, #d377e0); }
+#enqueueBtn { background-image: linear-gradient(90deg, #7d5bb7, #5E429C); }
+
+/* ================= Container Styles ================= */
+.stack-container, .queue-container {
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: 0 10px 24px rgba(94,66,156,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.stack-container::after, .queue-container::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  top: -30%;
+  width: 120%;
+  height: 60%;
+  transform: rotate(-12deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0.35), rgba(255,255,255,0));
+  opacity: 0.3;
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+/* ================= Stack Styles ================= */
+.stack-container-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.stack-container {
+  width: 260px;
+  height: 360px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+}
+
+.stack-element {
+  width: 170px;
+  padding: 14px 12px;
+  background: linear-gradient(90deg, #f492f0, #d377e0);
+  color: #fff;
+  border-radius: 10px;
+  text-align: center;
+  margin: 6px 0;
+  box-shadow: 0 6px 18px rgba(94,66,156,0.35);
+  animation: slideIn 0.45s ease both;
+  font-weight: 700;
+}
+
+.stack-element.removed {
+  animation: slideOut 0.45s ease forwards;
+}
+
+.stack-element.highlight {
+  background: linear-gradient(90deg, #f7b7f5, #f492f0);
+  transform: scale(1.06);
+  box-shadow: 0 10px 22px rgba(94,66,156,0.4);
+}
+
+/* ================= Queue Styles ================= */
+.queue-container-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.queue-container {
+  width: 92%;
+  max-width: 780px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 18px;
+}
+
+.queue-element {
+  min-width: 110px;
+  padding: 12px;
+  margin: 0 10px;
+  text-align: center;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7d5bb7, #5E429C);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(94,66,156,0.35);
+  animation: slideIn 0.45s ease both;
+}
+
+.queue-element.removed {
+  animation: slideOut 0.45s ease forwards;
+}
+
+.queue-element.highlight {
+  background: linear-gradient(90deg, #f492f0, #f7b7f5);
+  transform: scale(1.06);
+  box-shadow: 0 10px 22px rgba(94,66,156,0.4);
+}
+.back-btn {
+  display: inline-block;
+  padding: 10px 18px;
+  margin: 15px 0;
+  background: linear-gradient(90deg, #5E429C, #f492f0);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: linear-gradient(90deg, #f492f0, #5E429C);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+
+.back-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+
+/* ================= Placeholder Text ================= */
+.placeholder {
+  color: rgba(255,255,255,0.9);
+  font-size: 1.04rem;
+  text-align: center;
+  width: 100%;
+}
+
+/* ================= Animations ================= */
+@keyframes slideIn {
+  from { transform: translateY(40px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes slideOut {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(40px) scale(0.98); opacity: 0; }
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .stack-container { width: 220px; height: 320px; }
+  .stack-element { width: 140px; }
+  .queue-element { min-width: 90px; }
+  input { width: 210px; }
+}

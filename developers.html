@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Meet Our Developers</title>
+
+<link rel ="icon" href="DS & Algo.png" type="image/png">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{
+    height:100%; 
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; 
+    background:#010F1A; 
+    color:#fff; 
+    overflow-x:hidden;
+  }
+
+  /* Canvas background */
+  #bgCanvas { position: fixed; inset: 0; z-index: 0; }
+
+  h1 {
+    text-align:center;
+    font-size: clamp(28px,5vw,48px);
+    color:#ab1a1a;
+    margin: 30px 0;
+    z-index:2;
+    position: relative;
+  }
+
+  /* Developer Cards Layout */
+  .developers-container {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+    padding:40px;
+    position: relative;
+    z-index:2;
+  }
+
+  .developer-card {
+    backdrop-filter: blur(12px) saturate(180%);
+    background-color: rgba(2,24,43,0.65);
+    border-radius: 20px;
+    padding: 20px;
+    width: 280px;
+    text-align:center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+
+  .developer-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+  }
+
+  .developer-card img {
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+  }
+
+  .developer-name { font-size:20px; font-weight:700; margin-bottom:6px; }
+  .developer-role { color:#D7263D; margin-bottom:8px; font-weight:500; }
+  .developer-contact { font-size:14px; margin-bottom:12px; }
+
+  .socials { display:flex; justify-content:center; gap:16px; }
+  .socials a { color:white; text-decoration:none; transition: transform .2s ease; }
+  .socials a:hover { transform: scale(1.2); }
+  .socials svg { width:24px; height:24px; fill:white; }
+
+  @media (max-width: 768px) {
+    .developers-container { flex-direction:column; align-items:center; }
+    .developer-card { width:90%; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<h1>Meet Our Developers</h1>
+
+<div class="developers-container">
+
+  <!-- Developer 1 -->
+  <div class="developer-card">
+    <img src="sakmm.jpg" alt="Saksham Sharma">
+    <div class="developer-name">Saksham Sharma</div>
+    <div class="developer-role">UI/UX Designer</div>
+    <div class="socials">
+      <a href="mailto:sakshamamitsharma@gmail.com">
+        <svg viewBox="0 0 24 24"><path d="M12 13.065l-11-8V20h22V5l-11 8.065zM12 11L1 3h22l-11 8z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/saksham-sharma-14sept/" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5V24H0V8zm7.5 0h4.78v2.16h.07c.66-1.25 2.28-2.57 4.7-2.57 5.03 0 5.96 3.31 5.96 7.62V24h-5v-6.63c0-1.58-.03-3.61-2.2-3.61-2.2 0-2.53 1.72-2.53 3.5V24h-5V8z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Developer 2 -->
+  <div class="developer-card">
+    <img src="prm.jpg" alt="Parmanand Mahajan">
+    <div class="developer-name">Parmanand Mahajan</div>
+    <div class="developer-role">Backend Dev</div>
+    <div class="socials">
+      <a href="mailto:parammahajan2406@gmail.com">
+        <svg viewBox="0 0 24 24"><path d="M12 13.065l-11-8V20h22V5l-11 8.065zM12 11L1 3h22l-11 8z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/parmanand-mahajan-331507324/" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5V24H0V8zm7.5 0h4.78v2.16h.07c.66-1.25 2.28-2.57 4.7-2.57 5.03 0 5.96 3.31 5.96 7.62V24h-5v-6.63c0-1.58-.03-3.61-2.2-3.61-2.2 0-2.53 1.72-2.53 3.5V24h-5V8z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Developer 3 -->
+  <div class="developer-card">
+    <img src="ved.jpg" alt="Vedant Vasundekar">
+    <div class="developer-name">Vedant Vasundekar</div>
+    <div class="developer-role">Frontend Dev</div>
+    <div class="socials">
+      <a href="mailto:vedantvasundekar68@gmail.com.com">
+        <svg viewBox="0 0 24 24"><path d="M12 13.065l-11-8V20h22V5l-11 8.065zM12 11L1 3h22l-11 8z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/vedant-vasundekar-09370332b/" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5V24H0V8zm7.5 0h4.78v2.16h.07c.66-1.25 2.28-2.57 4.7-2.57 5.03 0 5.96 3.31 5.96 7.62V24h-5v-6.63c0-1.58-.03-3.61-2.2-3.61-2.2 0-2.53 1.72-2.53 3.5V24h-5V8z"/></svg>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createParticles() {
+  particles = [];
+  for (let i = 0; i < 150; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 3 + 1,
+      speedX: (Math.random() - 0.5) * 2,
+      speedY: (Math.random() - 0.5) * 2,
+      color: `hsl(${Math.random() * 360},70%,50%)`
+    });
+  }
+}
+createParticles();
+
+function animate() {
+  ctx.fillStyle = "rgba(0,0,0,0.2)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach(p => {
+    p.x += p.speedX;
+    p.y += p.speedY;
+
+    if(p.x <0 || p.x>canvas.width) p.speedX*=-1;
+    if(p.y <0 || p.y>canvas.height) p.speedY*=-1;
+
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x,p.y,p.size,p.size);
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener('resize', ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
